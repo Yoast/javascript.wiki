@@ -1,4 +1,4 @@
-In the language-related analyses in YoastSEO.js, we use various specialized terms from fields such as linguistics or writing style manuals. In addition to these terms, we have created terms of our own during that have their special meaning within the YoastSEO.js analysis. This glossary provides an overview of these terms.
+In the language-related analyses in yoastseo, we use various specialized terms from fields such as linguistics or writing style manuals. In addition to these terms, we have created terms of our own during that have their special meaning within the yoastseo analysis. This glossary provides an overview of these terms.
 
 ## Morphology
 
