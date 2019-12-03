@@ -65,9 +65,9 @@ Depending on the exact functionality of the SEO research, it can make use of one
 ## Refactor current researches and assessments: Cheat-sheet
 1. Pick an SEO assessment to work on. All specifications are available in the [overview issue](https://github.com/Yoast/YoastSEO.js/issues/1558) of this project.
 2. In the `research` of the assessment:
-* [Pass `researcher` as argument](https://github.com/Yoast/YoastSEO.js/blob/feature/morphology/src/researches/findKeywordInFirstParagraph.js#L50) to the main research function that is being exported
+* [Pass `researcher` as argument](https://github.com/Yoast/javascript/blob/c5d258e4ef3406abdcd9f2476290232777c1c019/packages/yoastseo/src/researches/findKeywordInFirstParagraph.js#L109) to the main research function that is being exported
 
-* [Request results](https://github.com/Yoast/YoastSEO.js/blob/feature/morphology/src/researches/findKeywordInFirstParagraph.js#L51) of the morphological research.
+* [Request results](https://github.com/Yoast/javascript/blob/c5d258e4ef3406abdcd9f2476290232777c1c019/packages/yoastseo/src/researches/findKeywordInFirstParagraph.js#L110) of the morphological research.
 
 * Adjust the content of the research function to match the specification. Notice that the helper functions can return 
   * number of words (word forms) matched, 
@@ -78,11 +78,11 @@ Depending on the exact functionality of the SEO research, it can make use of one
 
 3. In the `spec` of your `research`:
 
-* [Require the researcher](https://github.com/Yoast/YoastSEO.js/blob/feature/morphology/spec/researches/findKeywordInFirstParagraphSpec.js#L1) and the morphology data.
+* [Require the researcher](https://github.com/Yoast/javascript/blob/c5d258e4ef3406abdcd9f2476290232777c1c019/packages/yoastseo/spec/researches/findKeywordInFirstParagraphSpec.js#L1) and the morphology data.
 
 _For now the morphology data can be supplied as an internal `json` file, but it will soon be changed._
 
-* For every spec (or every time you create a new `paper`), [create a `Researcher`](https://github.com/Yoast/YoastSEO.js/blob/feature/morphology/spec/researches/findKeywordInFirstParagraphSpec.js#L31), supply morphology data and use this `researcher` as an argument for the SEO research that you are testing.
+* For every spec (or every time you create a new `paper`), [create a `Researcher`](https://github.com/Yoast/javascript/blob/c5d258e4ef3406abdcd9f2476290232777c1c019/packages/yoastseo/spec/researches/findKeywordInFirstParagraphSpec.js#L34), supply morphology data and use this `researcher` as an argument for the SEO research that you are testing.
 
 * Adjust the expected values of the tests.
 
