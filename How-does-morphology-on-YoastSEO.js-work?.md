@@ -60,7 +60,7 @@ export default function( paper, researcher ) {
 ```
 _The function that builds morphological forms is memoized, so do not worry about inefficiency._
 
-Depending on the exact functionality of the SEO research, it can make use of one of the [helper functions](https://github.com/Yoast/YoastSEO.js/blob/feature/morphology/src/researches/findKeywordFormsInString.js), which were created to search for keyphrase forms or synonym forms in any supplied text string. 
+Depending on the exact functionality of the SEO research, it can make use of one of the [helper functions](https://github.com/Yoast/javascript/blob/develop/packages/yoastseo/src/researches/findKeywordFormsInString.js), which were created to search for keyphrase forms or synonym forms in any supplied text string. 
 
 ## Refactor current researches and assessments: Cheat-sheet
 1. Pick an SEO assessment to work on. All specifications are available in the [overview issue](https://github.com/Yoast/YoastSEO.js/issues/1558) of this project.
