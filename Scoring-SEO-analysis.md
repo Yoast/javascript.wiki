@@ -1,0 +1,474 @@
+The SEO analysis is a collection of assessments that check how well a text performs with respect to SEO. Below is a detailed overview of how scores for the SEO assessments are calculated, as well as the feedback that each assessment returns.
+
+At the moment, the exact way in which the assessments relating to **keyphrase use** work depends on the language of the user, as well as on which version of the plugin they are using (Free or Premium). This is because of the continuous development of morphological support, and the fact that morphology features are currently restricted to the premium version. These differences in language- and version-dependent functionalities are also outlined below. 
+
+## Overview
+Use the links below to quickly jump to the relevant information
+* [How are keyphrase-related assessments affected by language and plugin version?](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#how-are-keyphrase-related-assessments-affected-by-language-and-plugin-version)
+* [How are individual bullets assigned?](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#how-are-individual-bullets-assigned)
+* [Keyphrase-based assessments](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#keyphrase-based-seo-assessments)
+  * [Keyphrase in introduction](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#1-keyphrase-in-introduction)
+  * [Keyphrase length](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#2-keyphrase-length)
+  * [Keyword density](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#3-keyword-density)
+  * [Keyword in meta description](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#4-keyword-is-in-meta-description)
+  * [Keyword in subheadings](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#5-keyphrase-in-subheadings) 
+  * [Competing links](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#6-competing-links)
+  * [Keyword in image alt attributes](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#7-keyword-in-image-alt-attributes)
+  * [Page title keyword](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#8-page-title-keyword-assessment)
+  * [URL keyword](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#9-url-keyword-assessment)
+  * [Previously used keywords](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#10-previously-used-keywords)
+  * [Keyphrase distribution](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#11-keyphrase-distribution-only-in-premium)
+* [Other SEO assessments](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#other-seo-assessments)
+  * [Text length](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#11-text-length)
+  * [Outbound links](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#12-outbound-links)
+  * [Internal links](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#13-internal-links)
+  * [Title width](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#14-title-width)
+  * [Length of meta description](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#17-length-of-meta-description)
+  * [Text length for taxonomy pages](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#18-taxonomy-text-length-for-taxonomy-pages)
+  * [Single H1 assessment](https://github.com/Yoast/YoastSEO.js/wiki/Scoring-SEO-analysis#19-single-h1-assessment)
+
+## How are keyphrase-related assessments affected by language and plugin version?
+
+There are three functionalities that depend on the user's language and/or plugin version:
+
+* **Whether or not function words are filtered out from the keyphrase**. Function words are words that carry little meaning on their own (examples: 'my', 'to', 'of', 'very'). They are therefore unimportant to Google, and it makes little sense to consider them in our keyphrase-related assessments. 
+
+* **Whether or not it is possible to add synonyms of the keyphrase**. Keyphrase synonyms (e.g. keyphrase: 'bike', synonym: 'bicycle') added by the user are considered in some of the keyphrase-related assessments. 
+
+* **Whether or not morphological forms of the keyphrase are generated**. For example, if a keyphrase contains the word 'bike', all possible forms of the word are generated ('bikes', 'bike's', 'biking', 'biked'...) and considered in the assessments. 
+
+The availability of these features depends on which of the three language categories, outlined below, the user's language falls into. Within each category, a further distinction between Premium and Free users can be made.
+
+### Group 1: All languages
+
+**Free**
+
+For all users, the majority of keyphrase-related assessments are now done using **per-word matching**, instead of **exact matching**. When exact matching is used, the assessments are only concerned with the exact keyphrase. For example, if the keyphrase is "room decorating ideas", an assessment that looks whether the keyphrase has been used in the first sentence of the text will only return a positive result if the exact phrase is found. When per-word matching is used, on the other hand, the result will be positive as long as the words 'room', 'decorating', and 'ideas' are found in the first sentence - but they don't need to appear next to each other and in that exact order.
+
+**Premium**
+
+All Premium users can also add **synonyms** of their keyphrase. Some of the assessments will then not only consider the keyphrase, but also its synonyms. 
+
+### Group 2: Languages for which we can filter out function words
+
+A list of those languages can be found [here](https://github.com/Yoast/YoastSEO.js/blob/develop/README.md#supported-languages) - look for the ones with a green tick in the 'function words' cell.
+
+**Free**
+
+In addition to per-word matching, we also filter out **function words** from the keyphrase during the keyword-related assessments. For example, if the keyphrase is "how to decorate a room", we filter out the words 'how', 'to', and 'a', and only leave out the meaningful words 'decorate' and 'room'. This means that if we look, for example, if the keyphrase has been used in the introduction of the text, we are only looking for the words 'decorate' and 'room'. 
+
+**Premium**
+
+In addition to the above, Premium users can add **synonyms** of their keyphrase.
+
+### Group 3: English language
+
+**Free**
+
+Free users with English as their language have access to the same functionalities as Free users of group 2 (filtering out **function words** and **per-word matching**)
+
+**Premium**
+
+Premium users have access to **full morphological support**. This means that in addition to all other functionalities mentioned above, **all possible forms of their keyphrase and all possible forms of their synonyms** are generated. It depends on the assessment whether synonym forms will be taken into consideration or not (see per-assessment specifications below). For example, if the keyphrase is "room decorating ideas" and the synonym is "apartment decorating ideas" all the possible forms of each word are generated: 'apartments', 'rooms', 'room's', 'decorate', 'decorates', 'decorated', 'idea', etc. These are then taken into account during the keyword-related assessments, after possible function words have been filtered out.
+
+### Summary
+
+|         |     All languages    |             Function words developed            |                                English                               |
+|---------|:--------------------:|:-----------------------------------------------:|:--------------------------------------------------------------------:|
+| Free    | Per-word matching    | Per-word matching, filtering out function words | Per-word matching, filtering out function words                      |
+| Premium | The above + synonyms | The above + synonyms                            | The above + synonyms + morphological forms of keyphrase and synonyms |
+
+### Important
+Per-word matching, filtering out of function words and morphological forms of keyphrase and synonyms **can be suppressed** by using double quotations marks around the keyphrase or around a synonym. E.g., `"SEO analysis"`.
+
+
+
+
+
+
+## How are individual bullets assigned?
+
+|Individual score | Rating |
+|------|------|
+| 0 (if it is not explicitly set as a score) | Feedback (gray) |
+| ≤4 | Bad (red circle) |
+| 5-7 | OK (orange circle) |
+| 8-10 | Good (Green circle) |
+
+## How is the overall score calculated?
+
+* Overall score = (sum of individual scores)/(number of results *9 ) * 10
+* Round this number.
+
+## Keyphrase-based SEO assessments
+### 1) Keyphrase in introduction
+
+**What it does**: Checks whether words from the keyphrase can be found in the first paragraph of the text.
+
+**Uses synonyms**: yes
+
+**When applies**: If there is a text and a keyword.
+
+**Name in code**: IntroductionKeywordAssessment
+
+**Title URL**: https://yoa.st/33e (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33f (link placement is in bold in the feedback strings)
+
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 3 | Not all content words are found in the first paragraph | **Keyphrase in introduction**: Your keyphrase or its synonyms do not appear in the first paragraph. **Make sure the topic is clear immediately**. |
+| Orange | 6 | All content words are found in the first paragraph, but not in the same sentence | **Keyphrase in introduction**: Your keyphrase or its synonyms appear in the first paragraph of the copy, but not within one sentence. **Fix that**! |
+| Green | 9 | All content words from the keyphrase or synonym phrase are within one sentence in the first paragraph | **Keyphrase in introduction**: Well done! |
+
+
+
+### 2) Keyphrase length
+
+**What it does**: Checks whether the number of ( content ) words in the keyphrase is within the recommended limit. For languages with function word support only content words are considered. For languages without function word support all words are considered.
+
+**Uses synonyms**: no
+
+**When applies**: Always.
+
+**Name in code**: KeyphraseLengthAssessment
+
+**Title URL**: https://yoa.st/33i (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33j (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | -999 | No focus keyword set | **Keyphrase length**: No focus keyphrase was set for this page. **Set a focus keyphrase in order to calculate your SEO score**. |
+| Red | 3 | Keyphrase length > 8 words (> 9 for languages without function words support) | **Keyphrase length**: The keyphrase is x words long. That's way more than the recommended maximum of 4 words. **Make it shorter**! |
+| Orange | 6 | Keyphrase length between 5-8 words (7-9 for languages without function words support) | **Keyphrase length**: The keyphrase is x words long. That's more than the recommended maximum of 4 words. **Make it shorter**! |
+| Green | 9 | Keyphrase length between 1-4 words (1-6 or languages without function words support) | **Keyphrase length**: Good job! |
+
+
+### 3) Keyword density
+
+**What it does**: Checks whether the (content) words from the keyphrase are used in the text and whether they are used often enough (but not too often). For a match to be found, all content words should occur in one sentence. Multiple occurrences of all content words within one sentence are considered multiple matches.
+
+**Uses synonyms**: no
+
+**When applies**: If there is a text of at least 100 words and a keyword.
+
+**Name in code**: KeywordDensityAssessment
+
+**Title URL**: https://yoa.st/33v (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33w (link placement is in bold in the feedback strings)
+
+| Bullet | Score | Criterion                                             | Feedback                                                                                                                                                                  |
+|--------|-------|-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Red    | -50   | kd > 4                                                | **Keyphrase density**: The focus keyphrase was found X times. That's way more than the recommended maximum of X times for a text of this length. **Don't overoptimize**!  |
+| Red    | -10   | 3 < kd ≤ 4 (3.5 < kd ≤ 4 for multiple word forms)     | **Keyphrase density**: The focus keyphrase was found X times. That's more than the recommended maximum of X times for a text of this length. **Don't overoptimize**!      |
+| Red    | 4     | 0 kd                                                  | **Keyphrase density**: The focus keyphrase was found 0 times. That's less than the recommended minimum of X times for a text of this length. **Focus on your keyphrase**! |
+| Red    | 4     | 0 < kd ≤ 0.5                                          | **Keyphrase density**: The focus keyphrase was found X times. That's less than the recommended minimum of X times for a text of this length. **Focus on your keyphrase**! |
+| Green  | 9     | 0.5 < kd ≤ 3 (0.5 < kd ≤ 3.5 for multiple word forms) | **Keyphrase density**: The focus keyphrase was found X times. This is great!                                                                                              |
+
+### 4) Keyword is in meta description
+
+**What it does**: Checks whether all (content) words from the keyphrase are used in the metadescription. A match is counted if all words from the keyphrase appear in a sentence. Multiple matches per sentence are counted multiple times. 
+
+**Uses synonyms**: yes
+
+**When applies**: If there is a meta description and a keyword.
+
+**Name in code**: MetaDescriptionKeywordAssessment
+
+**Title URL**: https://yoa.st/33k (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33l (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 3 | 0 keyword matches | **Keyprhase in meta description**: The metadescription has been specified, but it does not contain the keyphrase. **Fix that**! |
+| Red | 3 | >2 found matches | **Keyphrase in meta description**: The meta description contains the keyphrase __ times, which is over the advised maximum of 2 times. **Limit that**! |
+| Green | 9 | 1-2 sentences with a found match | **Keyphrase in meta description**: Keyphrase or synonym appear in the metadescription. Well done! |
+
+### 5) Keyphrase in subheadings
+
+**What it does**: Checks whether H2 and H3 subheadings reflect the topic of the copy (based on keyphrase or synonyms). For languages with function word support, a subheading is considered to reflect the topic if all content words from the keyphrase are used in it. For languages without function word support, a subheading is considered to reflect the topic if at least half of words from the keyphrase are used in it.
+
+**Uses synonyms**: yes
+
+**When applies**: If there is is a text with at least one subheading and a keyphrase.
+
+**Name in code**: SubHeadingsKeywordAssessment
+
+**Title URL**: https://yoa.st/33m (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33n (link placement is in bold in the feedback strings)
+
+
+| Bullet | Score | Criterion | Feedback |
+|--------|-------|--------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Red | 3 | Less than 30% of H2/H3 headings reflect the topic | **Keyphrase in subheading**: **Use more keyphrases or synonyms in your higher-level subheadings**! |
+| Red | 3 | More than 75% of H2/H3 headings reflect the topic | **Keyphrase in subheading**: More than 75% of your higher-level subheadings reflect the topic of your copy. That's too much. **Don't over-optimize**! |
+| Green | 9 | Between 30 and 75% of H2/H3 headings reflect the topic | **Keyphrase in subheading**: (X of) your higher-level subheading(s) reflects the topic of your copy. Good job! |
+| Green | 9 | The only H2/H3 subheading used in the text reflects the topic | **Keyphrase in subheading**: Your higher-level subheading reflects the topic of your copy. Good job! |
+
+### 6) Competing links
+
+**What it does**: Checks if there are links in the text, whose link text contains keyphrase.
+
+**Uses synonyms**: yes
+
+**When applies**: If there is a text and a keyword.
+
+**Name in code**: TextCompetingLinksAssessment
+
+**Title URL**: https://yoa.st/34l (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/34m (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 2 | There’s a link containing keyphrase or synonym | **Link focus keyphrase**: You're linking to another page with the words you want this page to rank for. **Don't do that**!  |
+
+The feedback is returned only if a competing link is found.
+
+
+
+### 7) Keyword in image alt attributes
+
+**What it does**: Checks if there are keyphrase or synonyms in the alt attributes of images.
+
+**Uses synonyms**: yes
+
+**When applies**: If there is a text.
+
+**Name in code**: TextImagesAssessment
+
+**Title URL**: https://yoa.st/33c (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33d (link placement is in bold in the feedback strings)
+
+**What is counted as a keyphrase match**: ≥50% of all (content) words from the keyphrase in the alt tag.
+
+| Bullet | Score | Criterion | Feedback |
+|---------|-------|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Red | 3 | No images | **Image alt attributes**: No images appear on this page. **Add some**! |
+| Orange | 6 | No images with keyphrase/synonym in alt-tags | **Image alt attributes**: Images on this page do not have alt attributes with at least half of the words from your keyphrase. **Fix that**! |
+| Orange | 6 | There are at least 5 images and less than 30% have an alt-tag with keyphrase/synonym | **Image alt attributes**: Out of X images on this page, only X have an alt attribute that reflects the topic of your text. **Add your keyphrase or synonyms to the alt tags of more relevant images**! |
+| Orange | 6 | There are at least 5 images and more than 70% have an alt-tag with keyphrase/synonym | **Image alt attributes**: Out of X images on this page, X have alt attributes with words from your keyphrase or synonyms. That's a bit much. **Only include the focus keyphrase when it really fits the image**. |
+| Green | 9 | There are less than 5 images and at least one has an alt-tag with a keyphrase/synonym | **Image alt attributes**: Good job! |
+| Green | 9 | There are at least 5 images and between 30 and 75% have an alt-tag with a keyphrase/synonym | **Image alt attributes**: Good job! |
+
+### 8) Page title keyword assessment
+
+**What it does**: Checks if the keyphrase is used in the page title (when function words precede the keyphrase in the title they are filtered out when determining the position of the keyphrase in the title).
+
+**Uses synonyms**: no
+
+**When applies**: If there is a title and a keyword.
+
+**Name in code**: TitleKeywordAssessment
+
+**Title URL**: https://yoa.st/33g (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33h (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 2 | No keyword matches in the SEO title | **Keyphrase in title**: Not all the words from your keyphrase 'your_keyphrase_here' appear in the SEO title. **Try to write the exact match of your keyphrase in the SEO title**. |
+| Orange | 6 | SEO title contains the focus keyword (but not at beginning) | **Keyphrase in title**: The exact match of the focus keyphrase appears in the  SEO title, but not at the beginning. **Try move it to the beginning**. |
+| Orange | 6 | SEO title does not contain an exact match | **Keyphrase in title**: Does not contain the exact match. **Try to write the exact match of your keyphrase in the SEO title**. |
+| Green | 9 | SEO title contains the exact match of the focus keyword at beginning | **Keyphrase in title**: The exact match of the focus keyphrase appears at the beginning of the SEO title. Good job! |
+							
+ 							
+### 9) URL keyword assessment
+
+**What it does**: Checks if the keyphrase is used in the URL.
+
+**Uses synonyms**: no
+
+**When applies**: If there is a URL and a keyword.
+
+**Name in code**: UrlKeywordAssessment
+
+**Title URL**: https://yoa.st/33o (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33p (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Orange (in cornerstone: Red) | 6 (in cornerstone: 3) | Not all content words are in URL | **Keyphrase in slug**: (Part of) your keyphrase does not appear in the slug. **Change that**! |
+| Green | 9 | For short keyphrases (1-2 content words): All content words are in URL | **Keyphrase in slug**: Great work! |
+| Green | 9 | For longer keyphrases (>2 content words): More than half content words are in URL | **Keyphrase in slug**: More than half of your keyphrase appears in the slug. That's great! |								
+							
+
+
+### 10) Previously used keywords
+
+**What it does**: Checks if the words from the keyphrase were previously used in a keyphrase for a different post.
+
+**Uses synonyms**: no
+
+**When applies**: Always.
+
+**Name in code**: PreviouslyUsedKeyword
+
+**Title URL**: https://yoa.st/33x (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33y (link placement is in bold in the feedback strings)
+
+
+
+### 11) Keyphrase distribution (only in Premium)
+
+**What it does**: Checks how well the words from the keyphrase are distributed throughout the text. For exact implementation check out https://github.com/Yoast/YoastSEO.js/issues/1558 and https://github.com/Yoast/YoastSEO.js/issues/1868.
+
+**Uses synonyms**: yes
+
+**When applies**: If there is a text of at least 200 words and a keyword.
+
+**Name in code**: KeyphraseDistribution
+
+**Title URL**: https://yoa.st/33q (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33u (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Grey | 0 | Keyphrase was not set or not used in the text | **Keyphrase distribution**: **Include your keyphrase or its synonyms in the text so that we can check keyword distribution**. |
+| Red | 1 | The resulting score is >0.6 | **Keyphrase distribution**: Very uneven. Large parts of your text do not contain the keyphrase or its synonyms. **Distibute them more evenly**. |
+| Orange | 6 | The resulting score is between 0.4 and 0.6 | **Keyphrase distribution**: Uneven. Some parts of your text do not contain your keyphrase or its synonyms. **Distribute them more evenly**. |
+| Green | 9 | The resulting score is <0.4 | **Keyphrase distribution**: Good job!  |
+
+
+
+## Other SEO assessments
+
+
+
+### 11) Text length
+
+**What it does**: Checks if the text is long enough.
+
+**When applies**: Always.
+
+**Name in code**: TextLengthAssessment
+
+**Title URL**: https://yoa.st/34n (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/34o (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | -20 | Between 0 and 99 words (cornerstone: between 0 and 0) | **Text length**: the text contains X words. This is far below the recommended minimum of 300 words. **Add more content**. |
+| Red | -10 (cornerstone: -20) | Between 100 and  199 words (cornerstone: between 0 and 299) | **Text length**: the text contains X words. This is far below the recommended minimum of 300 words. **Add more content**. |
+| Red | 3 (cornerstone: -20) | Between 200 and and 249 words (cornerstone: between 300 and 399) | **Text length**: the text contains X words. This is below the recommended minimum of 300 words. **Add more content**. |
+| Orange | 6 | Between 250 and 299 words (cornerstone: between 400 and 899) | **Text length**: the text contains X words. This is slightly below the recommended minimum of 300 words. **Add a bit more copy**. (cornerstone: **Text length**: the text contains X words. This is below the recommended minimum of 900 words. **Add more content**.) |
+| Green | 9 | More than or exactly 300 words (cornerstone: 900) | **Text length**: the text contains X words. Good job! |
+
+
+
+### 12) Outbound links
+
+**What it does**: Checks if outbound links are present and followed.
+
+**When applies**: If there is a text.
+
+**Name in code**: OutboundLinksAssessment
+
+**Title URL**: https://yoa.st/34f (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/34g (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 3 | No links | **Outbound links**: No outbound links appear in this page. **Add some**! |
+| Orange | 7 | All links are no-followed | **Outbound links**: All outbound links on this page are nofollowed. **Add some normal links**. |
+| Green | 8 | There are both followed and no-followed links | **Outbound links**: There are both nofollowed and normal outbound links on this page. Good job! |
+| Green | 9 | All links are followed | **Outbound links**: Good job! |
+
+### 13) Internal links
+
+**What it does**: Checks if internal links are present and followed.
+
+**When applies**: If there is a text.
+
+**Name in code**: InternalLinksAssessment
+
+**Title URL**: https://yoa.st/33z (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/34a (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 3 | No internal links | **Internal links**: No internal links appear in this page, **make sure to add some**! |
+| Orange | 7 | Only no-followed internal links | **Internal links**: The internal links in this page are all nofollowed. **Add some good internal links**. |
+| Green | 8 | There are both followed and no-followed internal links | **Internal links**: There are both nofollowed and normal internal links on this page. Good job! |
+| Green | 9 | All internal links are followed | **Internal links**: You have enough internal links. Good job! |
+
+
+### 14) Title width
+
+**What it does**: Checks if the title has a good length.
+
+**When applies**: Always.
+
+**Name in code**: PageTitleWidthAssesment
+
+**Title URL**: https://yoa.st/34h (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/34i (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 1 | No title | **SEO title width**: Please create an SEO title. |
+| Red | 3 | Title width > 600 px | **SEO title width**: The SEO title wider than the viewable limit. **Try to make it shorter**. |
+| Orange (cornerstone: red) | 6 (cornerstone: 3) | Title width < 300 px | **SEO title width**: The SEO title is too short. **Use the space to add keyword variations or create compelling call-to-action copy**. |
+| Green | 9 | Title width between 400 and 600 px | **SEO title width**: Good job! |
+
+
+### 17) Length of meta description
+
+**What it does**: Checks if the metadescription has a good length.
+
+**When applies**: Always.
+
+**Name in code**: MetaDescriptionLengthAssessment
+
+**Title URL**: https://yoa.st/34d (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/34e (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 1 | No meta description | **Meta description length**: No meta description has been specified. Search engines will display copy from the page instead. **Make sure to write one**! |
+| Orange (corner stone: red) | 6 (corner stone: 3) | Meta description ≤ 120 characters | **Meta description length**: The meta description is too short (under X characters). Up to X characters are available. **Use the space**! |
+| Orange (corner stone: red) | 6 (corner stone: 3) | Meta description ≥ 156 characters | **Meta description length**: The meta description is over X characters. **To ensure the entire description will be visible, you should reduce the length**! |
+| Green | 9 | Meta description between 120 and 156 | **Meta description length**: Well done! |
+
+
+### 18) Taxonomy text length (for taxonomy pages)
+
+**What it does**: Checks if the taxonomy page has a good length.
+
+**When applies**: Always.
+
+**Name in code**: TaxonomyTextLengthAssessment
+
+**Title URL**: https://yoa.st/34j (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/34k (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | -20 | Between 0 and 49 words | **Text length**: the text contains X words. This is far below the recommended minimum of 250 words. **Add more content**. |
+| Red | -10 | Between 50 and 99 words | **Text length**: the text contains X words. This is far below the recommended minimum of 250 words. **Add more content**. |
+| Red | 3 | Between 100 and and 199 words | **Text length**: the text contains X words. This is below the recommended minimum of 250 words. **Add more content**. |
+| Orange | 6 | Between 200 and 249 words | **Text length**: the text contains X words. This is slightly below the recommended minimum of 250 words. **Add a bit more copy**. |
+| Green | 9 | More than 250 words | **Text length**: the text contains X words. Good job! |
+
+### 19) Single H1 assessment
+
+| Bullet | Score | Criterion                                                       | Feedback                                                                                                                                                          |
+|--------|-------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Red    | 1     | There is an H1 heading elsewhere than the beginning of the text | **Single title**: H1s should only be used as your main title. **Find all H1s in your text that aren't your main title and change them to a lower heading level**! |
+
+Feedback is only returned if there is an H1 heading elsewhere than at the beginning of the text. Otherwise no feedback is provided.
