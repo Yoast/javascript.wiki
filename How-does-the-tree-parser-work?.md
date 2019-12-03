@@ -108,7 +108,7 @@ StructuredNode {
 </details>
 
 ## Elements of the parser structure
-The parser structure consists of **Node elements** and a very special **TextContainer**. The `TextContainer` contains plain text together with its markup and it is meant to be used by Node elements. The Node elements are all functional blocks of the input text, such as paragraphs, headings, lists, list items, etc. Node elements that serve input to the analysis within YoastSEO.js (e.g., `Paragraph`) necessarily include at least one `TextContainer` within their internal structure. The rest of the node elements (irrelevant for YoastSEO.js analysis) contain no TextContainer (e.g., `Whitespace`).
+The parser structure consists of **Node elements** and a very special **TextContainer**. The `TextContainer` contains plain text together with its markup and it is meant to be used by Node elements. The Node elements are all functional blocks of the input text, such as paragraphs, headings, lists, list items, etc. Node elements that serve input to the analysis within yoastseo (e.g., `Paragraph`) necessarily include at least one `TextContainer` within their internal structure. The rest of the node elements (irrelevant for yoastseo analysis) contain no TextContainer (e.g., `Whitespace`).
 
 ### TextContainer
 The Text element represents a piece of text that can be read by a reader. It contains a plain `text` attribute, which is used for our analysis, and an array of `formatting` elements, that represent phrasing content. Formatting elements contain the `tag` name, `startIndex` and `startIndex` of the formatting element and any attributes that belong to the formatting element. Developed [here](https://github.com/Yoast/YoastSEO.js/issues/2018).
