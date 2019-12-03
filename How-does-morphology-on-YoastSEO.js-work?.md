@@ -1,7 +1,7 @@
 ## General architecture
 ### Morphological research
 Morphological analysis of keyphrase and synonyms is implemented as a research. This means that
-* The [relevant script](https://github.com/Yoast/YoastSEO.js/blob/feature/morphology/spec/researches/buildKeywordFormsSpec.js) is added in the `researches` folder next to the other _more conventional_ researches
+* The [relevant script](https://github.com/Yoast/javascript/blob/develop/packages/yoastseo/spec/researches/buildKeywordFormsSpec.js) is added in the `researches` folder next to the other _more conventional_ researches
 * The results of the morphological analysis can be required through `researcher.getResearch( "morphology" )`
 
 The language-specific information about how morphological forms of words should be built, is supplied separately from the researcher, in a data file in a private repository `Yoast/YoastSEO.js-premium-configuration`. This allows to control who has access to this file (Premium, but not Free), as well as (in prospective) makes data distribution more efficient, as a user needs to only access the data for his/her language.
