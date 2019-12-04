@@ -51,7 +51,7 @@ All Premium users can also add **synonyms** of their keyphrase. Some of the asse
 
 ### Group 2: Languages for which we can filter out function words
 
-A list of those languages can be found [here](https://github.com/Yoast/YoastSEO.js/blob/develop/README.md#supported-languages) - look for the ones with a green tick in the 'function words' cell.
+A list of those languages can be found [here](https://github.com/Yoast/javascript/blob/master/packages/yoastseo/README.md#supported-languages) - look for the ones with a green tick in the 'function words' cell.
 
 **Free**
 
