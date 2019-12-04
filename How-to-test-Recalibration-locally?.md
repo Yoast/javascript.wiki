@@ -1,6 +1,6 @@
 ## In local environment (aka Example)
-In this way you can test any changes that were introduced in `YoastSEO.js`.
-1. Go to the root of `YoastSEO.js` (in your branch)
+In this way you can test any changes that were introduced in `yoastseo`.
+1. Go to the root of `yoastseo` (in your branch)
 2. `yarn`
 2. `cd examples/webpack`
 3. `yarn`
@@ -8,8 +8,8 @@ In this way you can test any changes that were introduced in `YoastSEO.js`.
 
 ## In the Plugin
 ### With development server
-In this way you can test any changes that were introduced in `YoastSEO.js` and/or `wordpress-seo` / `wordpress-seo-premium`.
-1. Go to your `YoastSEO.js` branch
+In this way you can test any changes that were introduced in `yoastseo` and/or `wordpress-seo` / `wordpress-seo-premium`.
+1. Go to your `yoastseo` branch
 2. `yarn`
 3. `yarn link`
 4. Go to your `wordpress-seo` or `wordpress-seo-premium` branch
@@ -31,8 +31,8 @@ In this way you can test any changes that were introduced in `YoastSEO.js` and/o
 17. NB: Open the SEO settings in WordPress: The recalibration toggle should be set to **default**, not recalibration!
 
 ### Without development server
-In this way you can test any changes that were introduced in `YoastSEO.js` and/or `wordpress-seo` / `wordpress-seo-premium`.
-1. Go to your `YoastSEO.js` branch
+In this way you can test any changes that were introduced in `yoastseo` and/or `wordpress-seo` / `wordpress-seo-premium`.
+1. Go to your `yoastseo` branch
 2. `yarn`
 3. `yarn link`
 4. Go to your `wordpress-seo` or `wordpress-seo-premium` branch
