@@ -1,4 +1,4 @@
-Welcome to the javascript wiki!
+Welcome to the yoastseo wiki!
 
 To get you started, here is a nice [glossary](https://github.com/Yoast/javascript/wiki/Glossary) for the linguistic terms.
 
