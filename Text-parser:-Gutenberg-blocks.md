@@ -11,10 +11,11 @@ For all supported blocks, the following data is sent to the analysis:
 
 Additional supported/unsupported attributes for specific block types are listed below.
 
-✅...supported
-🚫...not supported
 
 ## Supported block types
+
+The block types below are included in our analysis. Additionally, some block types have specific attributes. For these, ✅ means that they're supported in the analysis, while 🚫 indicates that they're not supported.
+
 - image
   - ✅ `alt`: alt text of images, used in keyword-in-alt-text-assessment.
   - 🚫 `caption`: the caption displayed below the image
