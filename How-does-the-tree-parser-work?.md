@@ -17,7 +17,12 @@ This example text consists of an article divided up into a section. The section,
 </article>
 ```
 This ultimately leads to this tree structure:
+<details>
+<summary>Resulting tree structure</summary>
 
+![The resulting tree structure after parsing the above source code.](https://user-images.githubusercontent.com/10195175/72260462-37ffa200-3613-11ea-8e19-5c95fec8facd.png)
+
+</details>
 
 ### Leaf nodes
 Leaf nodes are nodes that may only contain formatted text. These include **headings**, **paragraphs** and **list items**. 
