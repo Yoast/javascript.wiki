@@ -230,6 +230,13 @@ Per-word matching, filtering out of function words and morphological forms of ke
 
 The feedback is returned only if a competing link is found.
 
+With the example keyphrase `cat and dog` the following criteria would apply to count as a competing link:
+
+| Link text        | Regarded as competing link | Notes                                                                                                     |
+|------------------|----------------------------|-----------------------------------------------------------------------------------------------------------|
+| cat and dog      | yes                        | Full match                                                                                                |
+| cat              | no                         | partial match of keyhrase not regarded as competing link                                                  |
+| cat and dog food | no                         | full match of keyphrase not regarded as competing link if the link text contains additional content words |
 
 
 ### 7) Keyword in image alt attributes
