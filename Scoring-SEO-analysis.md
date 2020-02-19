@@ -194,7 +194,7 @@ Per-word matching, filtering out of function words and morphological forms of ke
 
 **Uses synonyms**: yes
 
-**When applies**: If there is is a text with at least one subheading and a keyphrase.
+**When applies**: If there is is a text with at least one subheading and a keyphrase. Does not apply to taxonomies.
 
 **Name in code**: SubHeadingsKeywordAssessment
 
@@ -216,7 +216,7 @@ Per-word matching, filtering out of function words and morphological forms of ke
 
 **Uses synonyms**: yes
 
-**When applies**: If there is a text and a keyword.
+**When applies**: If there is a text and a keyword. Does not apply to taxonomies.
 
 **Name in code**: TextCompetingLinksAssessment
 
@@ -245,7 +245,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 **Uses synonyms**: yes
 
-**When applies**: If there is a text.
+**When applies**: If there is a text. Does not apply to taxonomies.
 
 **Name in code**: TextImagesAssessment
 
