@@ -194,7 +194,7 @@ A [simple model](https://docs.google.com/spreadsheets/d/1rwOs-4-pJB1PBgB8hDbCPWg
 
 ### 5) Keyphrase in subheadings
 
-**What it does**: Checks whether H2 and H3 subheadings reflect the topic of the copy (based on keyphrase or synonyms). For languages with function word support, a subheading is considered to reflect the topic if all content words from the keyphrase are used in it. For languages without function word support, a subheading is considered to reflect the topic if at least half of words from the keyphrase are used in it.
+**What it does**: Checks whether H2 and H3 subheadings reflect the topic of the copy (based on keyphrase or synonyms). For languages with function word support, a subheading is considered to reflect the topic if at least half of words from the keyphrase are used in it. For languages without function word support, a subheading is considered to reflect the topic if all content words from the keyphrase are used in it.
 
 **Uses synonyms**: yes
 
