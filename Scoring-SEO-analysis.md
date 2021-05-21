@@ -356,7 +356,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 
 
-### 11) Text length
+### 12) Text length
 
 **What it does**: Checks if the text is long enough.
 
@@ -378,7 +378,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 
 
-### 12) Outbound links
+### 13) Outbound links
 
 **What it does**: Checks if outbound links are present and followed.
 
@@ -397,7 +397,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 8 | There are both followed and no-followed links | **Outbound links**: There are both nofollowed and normal outbound links on this page. Good job! |
 | Green | 9 | All links are followed | **Outbound links**: Good job! |
 
-### 13) Internal links
+### 14) Internal links
 
 **What it does**: Checks if internal links are present and followed.
 
@@ -417,7 +417,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | All internal links are followed | **Internal links**: You have enough internal links. Good job! |
 
 
-### 14) Title width
+### 15) Title width
 
 **What it does**: Checks if the title has a good length.
 
@@ -437,7 +437,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | Title width between 400 and 600 px | **SEO title width**: Good job! |
 
 
-### 15) Length of meta description
+### 16) Length of meta description
 
 **What it does**: Checks if the metadescription has a good length.
 
@@ -457,7 +457,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | Meta description between 120 and 156 | **Meta description length**: Well done! |
 
 
-### 16) Taxonomy text length (for taxonomy pages)
+### 17) Taxonomy text length (for taxonomy pages)
 
 **What it does**: Checks if the taxonomy page has a good length.
 
@@ -477,7 +477,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Orange | 6 | Between 200 and 249 words | **Text length**: the text contains X words. This is slightly below the recommended minimum of 250 words. **Add a bit more copy**. |
 | Green | 9 | More than 250 words | **Text length**: the text contains X words. Good job! |
 
-### 17) Single H1 assessment
+### 18) Single H1 assessment
 
 | Bullet | Score | Criterion                                                       | Feedback                                                                                                                                                          |
 |--------|-------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -485,7 +485,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 Feedback is only returned if there is an H1 heading elsewhere than at the beginning of the text. Otherwise no feedback is provided.
 
-### 18) Function words in keyphrase assessment
+### 19) Function words in keyphrase assessment
 
 **What it does**: Checks if the keyphrase consists of only function words.
 
