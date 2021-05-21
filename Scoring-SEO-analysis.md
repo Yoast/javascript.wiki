@@ -437,7 +437,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | Title width between 400 and 600 px | **SEO title width**: Good job! |
 
 
-### 17) Length of meta description
+### 15) Length of meta description
 
 **What it does**: Checks if the metadescription has a good length.
 
@@ -457,7 +457,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | Meta description between 120 and 156 | **Meta description length**: Well done! |
 
 
-### 18) Taxonomy text length (for taxonomy pages)
+### 16) Taxonomy text length (for taxonomy pages)
 
 **What it does**: Checks if the taxonomy page has a good length.
 
@@ -477,7 +477,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Orange | 6 | Between 200 and 249 words | **Text length**: the text contains X words. This is slightly below the recommended minimum of 250 words. **Add a bit more copy**. |
 | Green | 9 | More than 250 words | **Text length**: the text contains X words. Good job! |
 
-### 19) Single H1 assessment
+### 17) Single H1 assessment
 
 | Bullet | Score | Criterion                                                       | Feedback                                                                                                                                                          |
 |--------|-------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -485,7 +485,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 Feedback is only returned if there is an H1 heading elsewhere than at the beginning of the text. Otherwise no feedback is provided.
 
-### 20) Function words in keyphrase assessment
+### 18) Function words in keyphrase assessment
 
 **What it does**: Checks if the keyphrase consists of only function words.
 
