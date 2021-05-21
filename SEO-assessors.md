@@ -17,7 +17,6 @@
 * Text length (TextLengthAssessment) -> [Cornerstone scores and boundaries!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#11-text-length)
 * Outbound links (OutboundLinksAssessment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#12-outbound-links)
 * Title width (PageTitleWidthAssesment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#14-title-width)
-* URL length assessment (UrlLengthAssessment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#15-url-length-assessment)
 * Keyphrase consists of function words only (FunctionWordsInKeyphrase)
 * Previously used keywords (previouslyUsedKeywords)
 
@@ -32,7 +31,6 @@
 * Length of metadescription (MetaDescriptionLengthAssessment)
 * Taxonomy text length (taxonomyTextLengthAssessment)
 * Title width (PageTitleWidthAssesment)
-* URL length assessment (UrlLengthAssessment)
 * Keyphrase consists of function words only (FunctionWordsInKeyphrase)
 * Previously used keywords (previouslyUsedKeywords)
 
