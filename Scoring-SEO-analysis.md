@@ -334,7 +334,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 **Uses synonyms**: yes
 
-**When applies**: If there is a text of at least 200 words and a keyword.
+**When applies**: If there is a text with at least 15 sentences and a keyword.
 
 **Name in code**: KeyphraseDistribution
 
