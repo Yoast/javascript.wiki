@@ -26,6 +26,7 @@ Use the links below to quickly jump to the relevant information
   * [Length of meta description](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#17-length-of-meta-description)
   * [Text length for taxonomy pages](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#18-taxonomy-text-length-for-taxonomy-pages)
   * [Single H1 assessment](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#19-single-h1-assessment)
+  * [Function words in keyphrase assessment](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#20-function-words-in-keyphrase-assessment)
 
 ## How are keyphrase-related assessments affected by language and plugin version?
 
@@ -483,3 +484,19 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Red    | 1     | There is an H1 heading elsewhere than the beginning of the text | **Single title**: H1s should only be used as your main title. **Find all H1s in your text that aren't your main title and change them to a lower heading level**! |
 
 Feedback is only returned if there is an H1 heading elsewhere than at the beginning of the text. Otherwise no feedback is provided.
+
+### 20) Function words in keyphrase assessment
+
+**What it does**: Checks if the keyphrase consists of only function words.
+
+**When applies**: When the keyphrase consists of only function words (and the language has function word support).
+
+**Name in code**: FunctionWordsInKeyphraseAssessment
+
+**Title URL**: https://yoa.st/functionwordskeyphrase-1 (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/functionwordskeyphrase-2 (link placement is in bold in the feedback strings)
+
+| Bullet | Score | Criterion                                                       | Feedback                                                                                                                                                          |
+|--------|-------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Grey    | 0     | There is a keyphrase consisting only of function words | **Function words in keyphrase**: Your keyphrase X contains function words only. **Learn more about what makes a good keyphrase.** |
