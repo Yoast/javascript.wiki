@@ -265,7 +265,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Red | 3 | No images | **Image alt attributes**: No images appear on this page. **Add some**! |
 | Orange (cornerstone: red) | 6 (cornerstone: 3) | No images with keyphrase/synonym in alt-tags | **Image alt attributes**: Images on this page do not have alt attributes with at least half of the words from your keyphrase. **Fix that**! |
 | Orange | 6 | There are at least 5 images and less than 30% have an alt-tag with keyphrase/synonym | **Image alt attributes**: Out of X images on this page, only X have an alt attribute that reflects the topic of your text. **Add your keyphrase or synonyms to the alt tags of more relevant images**! |
-| Orange | 6 | There are at least 5 images and more than 70% have an alt-tag with keyphrase/synonym | **Image alt attributes**: Out of X images on this page, X have alt attributes with words from your keyphrase or synonyms. That's a bit much. **Only include the focus keyphrase when it really fits the image**. |
+| Orange | 6 | There are at least 5 images and more than 75% have an alt-tag with keyphrase/synonym | **Image alt attributes**: Out of X images on this page, X have alt attributes with words from your keyphrase or synonyms. That's a bit much. **Only include the focus keyphrase when it really fits the image**. |
 | Green | 9 | There are less than 5 images and at least one has an alt-tag with a keyphrase/synonym | **Image alt attributes**: Good job! |
 | Green | 9 | There are at least 5 images and between 30 and 75% have an alt-tag with a keyphrase/synonym | **Image alt attributes**: Good job! |
 
