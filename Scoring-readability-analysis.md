@@ -57,7 +57,7 @@ Below is a detailed overview of how scores for the readability assessments are c
 
 ### 3) Sentence length
 
-**What it does**: Checks whether the sentences exceed the recommended maximum length (default: 20 words, IT: 25 words, RU: 15 words)
+**What it does**: Checks whether the sentences exceed the recommended maximum length (default: 20 words, IT: 25 words, RU: 15 words, HE: 15 words, TR: 15 words)
 
 **Name in code**: SentenceLengthInTextAssessment
 
@@ -68,7 +68,7 @@ Below is a detailed overview of how scores for the readability assessments are c
 |Bullet| Score | Criterion | Feedback |
 |------|------|---------|-------------|
 | Red | 3 | > 30% (cornerstone: 25%) | **Sentence length**: X of the sentences contain more than X words, which is more than the recommended maximum of X. **Try to shorten the sentences**. |
-| Orange | 6 | Between 25 and 30% (cornerstone: 20-25%, Polish: 15-20%) | **Sentence length**: X of the sentences contain more than X words, which is more than the recommended maximum of X. **Try to shorten the sentences**. |
+| Orange | 6 | Between 25 and 30% (cornerstone: 20-25%, Turkish: 20-25%, Polish: 15-20%) | **Sentence length**: X of the sentences contain more than X words, which is more than the recommended maximum of X. **Try to shorten the sentences**. |
 | Green | 9 | ≤ 25% (cornerstone: ≤ 20%; Polish: ≤ 15%) | **Sentence length**: great!
 
 ### 4) Consecutive sentences
@@ -133,7 +133,7 @@ Below is a detailed overview of how scores for the readability assessments are c
 | Red | 3 | < 30 | **Flesch Reading Ease**: The copy scores X in the test, which is considered X to read. **Try to make shorter sentences, using less difficult words to improve readability**. |
 | Red | 3 | Between 30 and 50 | **Flesch Reading Ease**: The copy scores X in the test, which is considered X to read. **Try to make shorter sentences, using less difficult words to improve readability**. |
 | Orange | 6 | Between 50 and 60 | **Flesch Reading Ease**: Flesch Reading Ease: The copy scores X in the test, which is considered X to read. **Try to make shorter sentences to improve readability**. |
-| Green | 9 | > 90 | **Flesch Reading Ease**: Flesch Reading Ease: The copy scores X in the test, which is considered X to read. **Good job!** |
+| Green | 9 | > 60 | **Flesch Reading Ease**: Flesch Reading Ease: The copy scores X in the test, which is considered X to read. **Good job!** |
 
 ### 8) Text presence
 
