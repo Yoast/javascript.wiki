@@ -19,6 +19,7 @@
 * Title width (PageTitleWidthAssesment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#14-title-width)
 * Keyphrase consists of function words only (FunctionWordsInKeyphrase)
 * Previously used keywords (previouslyUsedKeywords)
+* Single H1 assessment
 
 ## Taxonomy assessor
 
@@ -33,6 +34,7 @@
 * Title width (PageTitleWidthAssesment)
 * Keyphrase consists of function words only (FunctionWordsInKeyphrase)
 * Previously used keywords (previouslyUsedKeywords)
+* Single H1 assessment
 
 ## Related keywords (all keywords after the first)
 
