@@ -12,7 +12,7 @@
 * Page title keyword assessment (TitleKeywordAssessment)
 * URL keyword assessment (UrlKeywordAssessment)
 * Length of metadescription (MetaDescriptionLengthAssessment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#17-length-of-meta-description)
-* Keyword in subheadings (SubHeadingsKeywordAssessment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#5-keyphrase-in-subheadings)
+* Keyword in subheadings (SubHeadingsKeywordAssessment)
 * Keyword in image alt attributes (textImagesAssessment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#7-keyword-in-image-alt-attributes)
 * Text length (TextLengthAssessment) -> [Cornerstone scores and boundaries!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#11-text-length)
 * Outbound links (OutboundLinksAssessment) -> [Cornerstone scores!](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#12-outbound-links)
