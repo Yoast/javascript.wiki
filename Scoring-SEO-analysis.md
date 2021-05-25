@@ -419,7 +419,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 ### 15) Title width
 
-**What it does**: Checks if the title has a good length.
+**What it does**: Checks if the SEO title has a good length. Note that this assessment checks the SEO title as it appears in the snippet preview. Therefore, it also takes into account the content from replacement variables.
 
 **When applies**: Always.
 
