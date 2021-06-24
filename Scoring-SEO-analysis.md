@@ -504,3 +504,10 @@ Feedback is only returned if there is an H1 heading elsewhere than at the beginn
 ## Woo-commerce
 
 ### 1) Product description assessment
+
+| Bullet | Score | Criterion                                                                             | Feedback                                                |
+|--------|-------|---------------------------------------------------------------------------------------|---------------------------------------------------------|
+| Red*   | 1*    | Product descriptioni length = 0 words*<br>[*doesn't seem to be triggered in practice] | You should write a short description for this product.* |
+| Orange | 5     | Product description length < 20 words                                                 | The short description for this product is too short.    |
+| Green  | 9     | Product description lenght ≥20 words, ≤50 words                                       | Your short description has a good length.               |
+| Orange | 5     | Product description lenght > 50 words                                                 | The short description for this product is too long.     |
