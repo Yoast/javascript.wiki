@@ -505,6 +505,12 @@ Feedback is only returned if there is an H1 heading elsewhere than at the beginn
 
 ### 1) Product description assessment
 
+**What it does**: Checks the length of the product short description on woocommerce product pages.
+
+**When applies**: Always on a product page.
+
+**Name in code**: ProductDescriptionAssessment (in `wpseo-woocommerce` repo)
+
 | Bullet | Score | Criterion                                                                             | Feedback                                                |
 |--------|-------|---------------------------------------------------------------------------------------|---------------------------------------------------------|
 | Red*   | 1*    | Product descriptioni length = 0 words*<br>[*doesn't seem to be triggered in practice] | You should write a short description for this product.* |
