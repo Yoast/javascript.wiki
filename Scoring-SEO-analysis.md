@@ -500,3 +500,7 @@ Feedback is only returned if there is an H1 heading elsewhere than at the beginn
 | Bullet | Score | Criterion                                                       | Feedback                                                                                                                                                          |
 |--------|-------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Grey    | 0     | There is a keyphrase consisting only of function words | **Function words in keyphrase**: Your keyphrase X contains function words only. **Learn more about what makes a good keyphrase.** |
+
+## Woo-commerce
+
+### 1) Product description assessment
