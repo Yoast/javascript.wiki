@@ -34,4 +34,20 @@
 | Red | 3 | Title width > 600 px | **SEO title width**: The SEO title wider than the viewable limit. **Try to make it shorter**. |
 | Green | 9 | Title width between 1 and 600 px | **SEO title width**: Good job! |
 
+### 3) Lists
+
+**What it does**: Checks if there is a list in the text.
+
+**When applies**: Always.
+
+**Name in code**: ListAssessment
+
+**Title URL**: to be added (link placement is in bold in the feedback strings)
+
+**Call to action URL**: to be added (link placement is in bold in the feedback strings)
+
+|Bullet| Score | Criterion | Feedback |
+|------|------|---------|-------------|
+| Red | 3 | No list | **Lists**: No lists appear on this page. **Add at least one ordered or unordered list**. |
+| Green | 9 | At least one list | **Lists**: There is at least one list on this page. Great! |
 
