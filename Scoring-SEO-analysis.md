@@ -13,7 +13,8 @@ Use the links below to quickly jump to the relevant information
   * [Keyword in meta description](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#4-keyword-is-in-meta-description)
   * [Keyword in subheadings](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#5-keyphrase-in-subheadings) 
   * [Competing links](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#6-competing-links)
-  * [Keyword in image alt attributes](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#7-keyword-in-image-alt-attributes)
+  * [Images](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#7-images)
+  * [Keyphrase in text images](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#7-keyphrase-in-text-images)
   * [Page title keyword](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#8-page-title-keyword-assessment)
   * [URL keyword](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#9-url-keyword-assessment)
   * [Previously used keywords](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#10-previously-used-keywords)
@@ -244,7 +245,24 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | cat and dog food | no                         | full match of keyphrase not regarded as competing link if the link text contains additional content words |
 
 
-### 7) Keyword in image alt attributes
+### 7) Images
+
+**What it does**: Checks the presence of images in the text.
+
+**When applies**: If there is a text with at least one image present.
+
+**Name in code**: ImageCountAssessment
+
+**Title URL**: https://yoa.st/33c (link placement is in bold in the feedback strings)
+
+**Call to action URL**: https://yoa.st/33d (link placement is in bold in the feedback strings)
+
+| Bullet | Score | Criterion | Feedback |
+|---------|-------|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Red | 3 | No images | **Images**: No images appear on this page. **Add some**! |
+| Green | 9 | There are at least 1 image | **Images**: Good job! |
+
+### 8) Keyphrase in text images
 
 **What it does**: Checks if there are keyphrase or synonyms in the alt attributes of images.
 
@@ -252,7 +270,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 **When applies**: If there is a text. Does not apply to taxonomies.
 
-**Name in code**: TextImagesAssessment
+**Name in code**: ImageKeyphraseAssessment
 
 **Title URL**: https://yoa.st/33c (link placement is in bold in the feedback strings)
 
@@ -262,14 +280,13 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 | Bullet | Score | Criterion | Feedback |
 |---------|-------|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Red | 3 | No images | **Image alt attributes**: No images appear on this page. **Add some**! |
 | Orange (cornerstone: red) | 6 (cornerstone: 3) | No images with keyphrase/synonym in alt-tags | **Image alt attributes**: Images on this page do not have alt attributes with at least half of the words from your keyphrase. **Fix that**! |
 | Orange | 6 | There are at least 5 images and less than 30% have an alt-tag with keyphrase/synonym | **Image alt attributes**: Out of X images on this page, only X have an alt attribute that reflects the topic of your text. **Add your keyphrase or synonyms to the alt tags of more relevant images**! |
 | Orange | 6 | There are at least 5 images and more than 75% have an alt-tag with keyphrase/synonym | **Image alt attributes**: Out of X images on this page, X have alt attributes with words from your keyphrase or synonyms. That's a bit much. **Only include the focus keyphrase when it really fits the image**. |
 | Green | 9 | There are less than 5 images and at least one has an alt-tag with a keyphrase/synonym | **Image alt attributes**: Good job! |
 | Green | 9 | There are at least 5 images and between 30 and 75% have an alt-tag with a keyphrase/synonym | **Image alt attributes**: Good job! |
 
-### 8) Page title keyword assessment
+### 9) Page title keyword assessment
 
 **What it does**: Checks if the keyphrase is used in the page title (when function words precede the keyphrase in the title they are filtered out when determining the position of the keyphrase in the title).
 
@@ -291,7 +308,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Orange | 6     | SEO title does not contain an exact match of your keyphrase                                | Keyphrase in title: Does not contain the exact match. Try to write the exact match of your keyphrase in the SEO title and put it at the beginning of the title.|
 | Green  | 9     | SEO title contains the exact match of the focus keyphrase at beginning                     | Keyphrase in title: The exact match of the focus keyphrase appears at the beginning of the SEO title. Good job!|
 							 							
-### 9) URL keyword assessment
+### 10) URL keyword assessment
 
 **What it does**: Checks if the keyphrase is used in the URL.
 
@@ -313,7 +330,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 							
 
 
-### 10) Previously used keywords
+### 11) Previously used keywords
 
 **What it does**: Checks if the words from the keyphrase were previously used in a keyphrase for a different post.
 
@@ -329,7 +346,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 
 
-### 11) Keyphrase distribution (only in Premium)
+### 12) Keyphrase distribution (only in Premium)
 
 **What it does**: Checks how well the words from the keyphrase are distributed throughout the text. For exact implementation check out https://github.com/Yoast/YoastSEO.js/issues/1558 and https://github.com/Yoast/YoastSEO.js/issues/1868.
 
@@ -356,7 +373,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 
 
-### 12) Text length
+### 13) Text length
 
 **What it does**: Checks if the text is long enough.
 
@@ -378,7 +395,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 
 
-### 13) Outbound links
+### 14) Outbound links
 
 **What it does**: Checks if outbound links are present and followed.
 
@@ -397,7 +414,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 8 | There are both followed and no-followed links | **Outbound links**: There are both nofollowed and normal outbound links on this page. Good job! |
 | Green | 9 | All links are followed | **Outbound links**: Good job! |
 
-### 14) Internal links
+### 15) Internal links
 
 **What it does**: Checks if internal links are present and followed.
 
@@ -417,7 +434,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | All internal links are followed | **Internal links**: You have enough internal links. Good job! |
 
 
-### 15) Title width
+### 16) Title width
 
 **What it does**: Checks if the SEO title has a good length. Note that this assessment checks the SEO title as it appears in the snippet preview. Therefore, it also takes into account the content from replacement variables.
 
@@ -437,7 +454,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | Title width between 400 and 600 px | **SEO title width**: Good job! |
 
 
-### 16) Length of meta description
+### 17) Length of meta description
 
 **What it does**: Checks if the metadescription has a good length.
 
@@ -457,7 +474,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Green | 9 | Meta description between 120 and 156 | **Meta description length**: Well done! |
 
 
-### 17) Taxonomy text length (for taxonomy pages)
+### 18) Taxonomy text length (for taxonomy pages)
 
 **What it does**: Checks if the taxonomy page has a good length.
 
@@ -477,7 +494,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 | Orange | 6 | Between 200 and 249 words | **Text length**: the text contains X words. This is slightly below the recommended minimum of 250 words. **Add a bit more copy**. |
 | Green | 9 | More than 250 words | **Text length**: the text contains X words. Good job! |
 
-### 18) Single H1 assessment
+### 19) Single H1 assessment
 
 | Bullet | Score | Criterion                                                       | Feedback                                                                                                                                                          |
 |--------|-------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -485,7 +502,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 Feedback is only returned if there is an H1 heading elsewhere than at the beginning of the text. Otherwise no feedback is provided.
 
-### 19) Function words in keyphrase assessment
+### 20) Function words in keyphrase assessment
 
 **What it does**: Checks if the keyphrase consists of only function words.
 
