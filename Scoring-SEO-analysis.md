@@ -253,9 +253,9 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 **Name in code**: ImageCountAssessment
 
-**Title URL**: https://yoa.st/33c (link placement is in bold in the feedback strings)
+**Title URL**: https://yoa.st/4f4 (link placement is in bold in the feedback strings)
 
-**Call to action URL**: https://yoa.st/33d (link placement is in bold in the feedback strings)
+**Call to action URL**: https://yoa.st/4f5 (link placement is in bold in the feedback strings)
 
 | Bullet | Score | Criterion | Feedback |
 |---------|-------|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -272,9 +272,9 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 
 **Name in code**: ImageKeyphraseAssessment
 
-**Title URL**: https://yoa.st/33c (link placement is in bold in the feedback strings)
+**Title URL**: https://yoa.st/4f7 (link placement is in bold in the feedback strings)
 
-**Call to action URL**: https://yoa.st/33d (link placement is in bold in the feedback strings)
+**Call to action URL**: https://yoa.st/4f6 (link placement is in bold in the feedback strings)
 
 **What is counted as a keyphrase match**: ≥50% of all (content) words from the keyphrase in the alt tag.
 
