@@ -190,7 +190,7 @@ A [simple model](https://docs.google.com/spreadsheets/d/1rwOs-4-pJB1PBgB8hDbCPWg
 
 |Bullet| Score | Criterion | Feedback |
 |------|------|---------|-------------|
-| Red | 3 | 0 keyword matches | **Keyprhase in meta description**: The metadescription has been specified, but it does not contain the keyphrase. **Fix that**! |
+| Red | 3 | 0 keyword matches | **Keyphrase in meta description**: The metadescription has been specified, but it does not contain the keyphrase. **Fix that**! |
 | Red | 3 | >2 found matches | **Keyphrase in meta description**: The meta description contains the keyphrase __ times, which is over the advised maximum of 2 times. **Limit that**! |
 | Green | 9 | 1-2 sentences with a found match | **Keyphrase in meta description**: Keyphrase or synonym appear in the metadescription. Well done! |
 
