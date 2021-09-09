@@ -450,8 +450,7 @@ With the example keyphrase `cat and dog` the following criteria would apply to c
 |------|------|---------|-------------|
 | Red | 1 | No title | **SEO title width**: Please create an SEO title. |
 | Red | 3 | Title width > 600 px | **SEO title width**: The SEO title wider than the viewable limit. **Try to make it shorter**. |
-| Orange (cornerstone: red) | 6 (cornerstone: 3) | Title width < 300 px | **SEO title width**: The SEO title is too short. **Use the space to add keyword variations or create compelling call-to-action copy**. |
-| Green | 9 | Title width between 400 and 600 px | **SEO title width**: Good job! |
+| Green | 9 | Title width between 1 px and 600 px | **SEO title width**: Good job! |
 
 
 ### 17) Length of meta description
