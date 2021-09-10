@@ -12,7 +12,7 @@ Use the links below to quickly jump to the relevant information
   * [Keyword density](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#3-keyword-density)
   * [Keyword in meta description](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#4-keyword-is-in-meta-description)
   * [Keyword in subheadings](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#5-keyphrase-in-subheadings) 
-  * [Competing links](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#6-competing-links)
+  * [Competing links (Link keyphrase)](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#6-competing-links)
   * [Images](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#7-images)
   * [Keyphrase in text images](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#8-keyphrase-in-text-images)
   * [Page title keyword](https://github.com/Yoast/javascript/wiki/Scoring-SEO-analysis#9-page-title-keyword-assessment)
@@ -216,13 +216,13 @@ A [simple model](https://docs.google.com/spreadsheets/d/1rwOs-4-pJB1PBgB8hDbCPWg
 | Green | 9 | Between 30 and 75% of H2/H3 headings reflect the topic | **Keyphrase in subheading**: (X of) your higher-level subheading(s) reflects the topic of your copy. Good job! |
 | Green | 9 | The only H2/H3 subheading used in the text reflects the topic | **Keyphrase in subheading**: Your higher-level subheading reflects the topic of your copy. Good job! |
 
-### 6) Competing links
+### 6) Competing links (Link keyphrase)
 
-**What it does**: Checks if there are links in the text, whose link text contains keyphrase.
+**What it does**: Checks if there are links in the text, which are attached to the keyphrase.
 
 **Uses synonyms**: yes
 
-**When applies**: If there is a text and a keyword. Does not apply to taxonomies.
+**When applies**: If there is a text, a keyword and a keyword in the text that has link. Does not apply to taxonomies.
 
 **Name in code**: TextCompetingLinksAssessment
 
@@ -232,7 +232,7 @@ A [simple model](https://docs.google.com/spreadsheets/d/1rwOs-4-pJB1PBgB8hDbCPWg
 
 |Bullet| Score | Criterion | Feedback |
 |------|------|---------|-------------|
-| Red | 2 | There’s a link containing keyphrase or synonym | **Link focus keyphrase**: You're linking to another page with the words you want this page to rank for. **Don't do that**!  |
+| Red | 2 | There’s a link attached to keyphrase or synonym | **Link keyphrase**: You're linking to another page with the words you want this page to rank for. **Don't do that**!  |
 
 The feedback is returned only if a competing link is found.
 
