@@ -106,6 +106,8 @@ Below is a detailed overview of how scores for the readability assessments are c
 
 **What it does**: Checks whether there are enough sentences containing transition words
 
+**When applies**: When there is at least 200 words in the text
+
 **Name in code**: TransitionWordsAssessment
 
 **Title URL**: https://yoa.st/34z (link placement is in bold in the feedback strings)
